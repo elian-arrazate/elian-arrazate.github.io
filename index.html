@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Elian Arrazate — MIS student, U.S. Air Force veteran, and aspiring identity security professional.">
+<title>Elian Arrazate | Portfolio</title>
+
+<style>
+:root {
+    --bg: #0a101a;
+    --surface: #121e2d;
+    --accent: #72d9ca;
+    --text: #f5f7fa;
+    --muted: #a5b2c4;
+    --border: #253244;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 30px;
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(
+        ellipse at 85% 30%,
+        #153139 0%,
+        transparent 50%
+    );
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 30px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 500;
+    max-width: 850px;
+    line-height: 1.3;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 650px;
+    font-size: 17px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 26px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.primary {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 30px;
+    border-top: 1px solid var(--border);
+}
+
+h2 {
+    font-size: 36px;
+    letter-spacing: -1px;
+    margin-bottom: 25px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 800px;
+    margin-bottom: 35px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+    transition: transform 0.25s, border-color 0.25s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.project-number {
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.tag {
+    border: 1px solid var(--border);
+    color: var(--accent);
+    border-radius: 5px;
+    padding: 5px 11px;
+    font-size: 12px;
+}
+
+.status {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 25px;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.date {
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.skill-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .project-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    nav {
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .hero-content {
+        padding: 65px 25px;
+    }
+
+    section {
+        padding: 55px 25px;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav aria-label="Main navigation">
+    <a class="logo" href="#">EA.</a>
+
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            U.S. Air Force Veteran / MIS Student
+        </p>
+
+        <h1>Elian Arrazate<span style="color:#72d9ca">.</span></h1>
+
+        <p class="tagline">
+            Bridging business, technology and security.
+        </p>
+
+        <p class="hero-description">
+            Management Information Systems student at San José
+            State University with experience in enterprise
+            systems, workflow automation, and a growing focus
+            on Identity and Access Management.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">
+                Explore my work &nearr;
+            </a>
+
+            <a href="https://github.com/elian-arrazate"
+               class="btn secondary">
+                GitHub Profile
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<main>
+
+<section id="about">
+
+    <p class="eyebrow">01 / About me</p>
+
+    <h2>From military service to technology.</h2>
+
+    <p class="section-description">
+        I'm a United States Air Force veteran and Management
+        Information Systems student at San José State University.
+        My background combines military logistics, enterprise
+        technology, business processes, and technical
+        problem-solving.
+    </p>
+
+    <p class="section-description">
+        I'm currently developing my expertise in identity
+        security, enterprise IT, and automation, with the
+        goal of building secure and efficient technology
+        solutions that solve real business problems.
+    </p>
+
+</section>
+
+<section id="projects">
+
+    <p class="eyebrow">02 / Selected work</p>
+
+    <h2>Featured projects</h2>
+
+    <p class="section-description">
+        A collection of real-world enterprise projects
+        and hands-on technical learning.
+    </p>
+
+    <div class="project-grid">
+
+        <article class="project-card">
+
+            <div class="project-number">PROJECT_01</div>
+
+            <h3>Enterprise SMS Integration</h3>
+
+            <p>
+                A client-based project through the MIS Business
+                Honors Practicum focused on disaster volunteer
+                communications, enterprise system integration,
+                data validation, and workflow automation.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Salesforce</span>
+                <span class="tag">ActiveCampaign</span>
+                <span class="tag">Jira</span>
+                <span class="tag">Automation</span>
+            </div>
+
+            <span class="status">
+                Honors Practicum
+            </span>
+
+        </article>
+
+        <article class="project-card">
+
+            <div class="project-number">PROJECT_02</div>
+
+            <h3>Enterprise Identity & Access Management Lab</h3>
+
+            <p>
+                A planned hands-on project exploring employee
+                onboarding, identity lifecycle management,
+                access provisioning, and role-based
+                access control in a simulated organization.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Active Directory</span>
+                <span class="tag">RBAC</span>
+                <span class="tag">Group Policy</span>
+            </div>
+
+            <span class="status">
+                Upcoming project
+            </span>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section id="skills">
+
+    <p class="eyebrow">03 / Technical toolkit</p>
+
+    <h2>Skills & technologies</h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <h3>Enterprise Systems</h3>
+            <p>
+                Salesforce<br>
+                ServiceNow<br>
+                ActiveCampaign<br>
+                IT Service Management
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Data & Technology</h3>
+            <p>
+                SQL<br>
+                Python Fundamentals<br>
+                Database Management<br>
+                Networking Fundamentals
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Business & Automation</h3>
+            <p>
+                Jira<br>
+                Agile Methodologies<br>
+                Workflow Automation<br>
+                Systems Analysis & Design
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="experience">
+
+    <p class="eyebrow">04 / My background</p>
+
+    <h2>Experience & education</h2>
+
+    <div class="timeline-item">
+        <div class="date">Present</div>
+        <div>
+            <h3>San José State University</h3>
+            <p>
+                B.S. Management Information Systems
+            </p>
+            <p>Expected graduation: Fall 2027</p>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="date">2026 – Present</div>
+        <div>
+            <h3>MIS Business Honors Practicum</h3>
+            <p>Technical & Data Lead</p>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="date">2023</div>
+        <div>
+            <h3>ServiceNow NexGen</h3>
+            <p>
+                SkillBridge Program — Junior ServiceNow Developer
+            </p>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="date">2019 – 2023</div>
+        <div>
+            <h3>United States Air Force</h3>
+            <p>Material Management & Supply Logistics</p>
+        </div>
+    </div>
+
+</section>
+
+<section id="contact">
+
+    <p class="eyebrow">05 / Get in touch</p>
+
+    <h2>Let's connect.</h2>
+
+    <p class="section-description">
+        Open to internship opportunities in enterprise IT,
+        cybersecurity, Identity and Access Management,
+        and information systems.
+    </p>
+
+    <div class="buttons">
+        <a href="https://github.com/elian-arrazate"
+           class="btn primary">
+            Connect on GitHub &nearr;
+        </a>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    Designed & built by Elian Arrazate.
+    Hosted on GitHub Pages.
+</footer>
+
+</body>
+</html>
