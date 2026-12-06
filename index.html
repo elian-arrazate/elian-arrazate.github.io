@@ -326,6 +326,104 @@ footer {
         transition: none !important;
     }
 }
+/* VERSION 2.0 — HOMEPAGE UPGRADE */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 16, 26, 0.92);
+    backdrop-filter: blur(16px);
+}
+
+section {
+    scroll-margin-top: 100px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 6vw, 80px);
+}
+
+.hero-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.profile-photo {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    padding: 5px;
+    box-shadow: 0 0 60px rgba(114, 217, 202, 0.15);
+}
+
+.profile-location {
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 13px;
+    margin-top: 22px;
+    letter-spacing: 1px;
+}
+
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--accent);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(114, 217, 202, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 0 7px rgba(114, 217, 202, 0);
+    }
+}
+
+@media (max-width: 850px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero-profile {
+        order: -1;
+    }
+
+    .profile-photo {
+        max-width: 230px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-dot {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 
@@ -343,39 +441,63 @@ footer {
     </div>
 </nav>
 
+
 <header class="hero">
     <div class="hero-content">
 
-        <p class="eyebrow">
-            U.S. Air Force Veteran / MIS Student
-        </p>
+        <div class="hero-text">
 
-        <h1>Elian Arrazate<span style="color:#72d9ca">.</span></h1>
+            <div class="availability">
+                <span class="status-dot"></span>
+                Open to Summer 2027 internships
+            </div>
 
-        <p class="tagline">
-            Bridging business, technology and security.
-        </p>
+            <p class="eyebrow">
+                U.S. Air Force Veteran / MIS Student
+            </p>
 
-        <p class="hero-description">
-            Management Information Systems student at San José
-            State University with experience in enterprise
-            systems, workflow automation, and a growing focus
-            on Identity and Access Management.
-        </p>
+            <h1>Elian Arrazate<span style="color:#72d9ca">.</span></h1>
 
-        <div class="buttons">
-            <a href="#projects" class="btn primary">
-                Explore my work &nearr;
-            </a>
+            <p class="tagline">
+                Bridging business, technology and security.
+            </p>
 
-            <a href="https://github.com/elian-arrazate"
-               class="btn secondary">
-                GitHub Profile
-            </a>
+            <p class="hero-description">
+                From military logistics to enterprise technology.
+                I'm a Management Information Systems student at
+                San José State University with experience in
+                enterprise systems, workflow automation, and
+                a growing focus on Identity and Access Management.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn primary">
+                    Explore my work &nearr;
+                </a>
+
+                <a href="https://github.com/elian-arrazate"
+                   class="btn secondary">
+                    GitHub Profile
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-profile">
+
+            <img src="headshot.png"
+                 alt="Professional portrait of Elian Arrazate"
+                 class="profile-photo">
+
+            <p class="profile-location">
+                SAN JOSE, CALIFORNIA
+            </p>
+
         </div>
 
     </div>
 </header>
+
 
 <main>
 
